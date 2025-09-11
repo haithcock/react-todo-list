@@ -2,23 +2,26 @@ import { use, useState } from "react"
 import "./styles.css"
 
 export default function App() {
-  const [newItem, setNewItem] = useState("wowweee")
+  const [newItem, setNewItem] = useState("")
   
   return (
 
   <>
-    <form className = "new_item_form">
-   
-    <div className="formRow">
-      
+    <form onSubmit={handleSubmit}className = "new_item_form">
+      <div className="formRow">    
       <label htmlFor="item">New Item</label>
-      <input value={newItem} type="text" id="item" />
+      <input 
+        value={newItem}
+        onChange={e => setNewItem(e.target.value)} 
+        type="text" 
+        id="item" 
+        />
       </div>
       <button className="btn">Add</button>
     </form>
-     <h1>To Do List</h1>
+     <h1 className="header">Todo List</h1>
       <ul className="list">
-        <li className="listItem">
+        <li>
           <label>
             <input type="checkbox" />
             Item 1
@@ -26,7 +29,7 @@ export default function App() {
           <button className="btn btn-danger">Delete</button>
          </li>
 
-        <li className="listItem">
+        <li>
           <label>
             <input type="checkbox" />
             Item 2
@@ -38,4 +41,4 @@ export default function App() {
   </>  
   )
 
-}z
+}
