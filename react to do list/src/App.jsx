@@ -3,11 +3,15 @@ import "./styles.css"
 
 export default function App() {
   const [newItem, setNewItem] = useState("")
+  const [todos, setTodos] = useState([])
+function hangleSubmit(e) {
+  e.preventDefault()
   
+
   return (
 
   <>
-    <form onSubmit={handleSubmit}className = "new_item_form">
+    <form onSubmit={handleSubmit} className = "new_item_form">
       <div className="formRow">    
       <label htmlFor="item">New Item</label>
       <input 
